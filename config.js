@@ -2,7 +2,7 @@
 //  공주대학교 교육 서비스 SERVQUAL — 공통 설정 파일
 //  ▼▼▼ 여기 두 줄만 본인 Supabase 값으로 바꾸세요 ▼▼▼
 // ============================================================
-const SUPABASE_URL  = "https://auuflkqiifwdbgewqimj.supabase.co/rest/v1/"
+const SUPABASE_URL  = "https://auuflkqiifwdbgewqimj.supabase.co"
 const SUPABASE_ANON = "sb_publishable_eYsdr_6cUinX9MsOz3nb3w_vn6SZQCQ"
 // ============================================================
 
