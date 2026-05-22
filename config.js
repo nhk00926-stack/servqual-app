@@ -2,8 +2,8 @@
 //  공주대학교 교육 서비스 SERVQUAL — 공통 설정 파일
 //  ▼▼▼ 여기 두 줄만 본인 Supabase 값으로 바꾸세요 ▼▼▼
 // ============================================================
-const SUPABASE_URL  = https://auuflkqiifwdbgewqimj.supabase.co/rest/v1/
-const SUPABASE_ANON = sb_publishable_eYsdr_6cUinX9MsOz3nb3w_vn6SZQCQ
+const SUPABASE_URL  = “https://auuflkqiifwdbgewqimj.supabase.co/rest/v1/”
+const SUPABASE_ANON = “sb_publishable_eYsdr_6cUinX9MsOz3nb3w_vn6SZQCQ”
 // ============================================================
 
 // 세션 코드: 같은 수업 응답만 묶기 위한 값. 매 강의마다 바꾸면 데이터가 분리됩니다.
