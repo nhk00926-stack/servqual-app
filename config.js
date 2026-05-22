@@ -9,7 +9,9 @@ const SUPABASE_ANON = "sb_publishable_eYsdr_6cUinX9MsOz3nb3w_vn6SZQCQ"
 // 세션 코드: 같은 수업 응답만 묶기 위한 값. 매 강의마다 바꾸면 데이터가 분리됩니다.
 const SESSION_CODE = "2026-1";
 
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+// supabase-js를 <script>로 불러오면 전역 supabase가 라이브러리이므로,
+// const로 다시 선언하면 "already declared" SyntaxError가 난다. 클라이언트로 덮어쓴다.
+window.supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
 
 // 5개 차원 정의
 const DIMS = [
