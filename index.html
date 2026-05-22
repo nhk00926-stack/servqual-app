@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>공주대 교육서비스 품질 설문 (SERVQUAL)</title>
+<style>
+  :root{
+    --ink:#1a1a2e; --muted:#6b6b7b; --line:#e7e7ef; --bg:#f6f6fb;
+    --brand:#1d4ed8; --brand-soft:#eef2ff; --accent:#0f766e;
+    --warn:#b91c1c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;-webkit-text-size-adjust:100%}
+  .wrap{max-width:680px;margin:0 auto;padding:20px 16px 80px}
+  .hero{background:linear-gradient(135deg,#1e3a8a,#0f766e);color:#fff;border-radius:20px;
+    padding:28px 24px;margin-bottom:20px}
+  .hero h1{margin:0 0 6px;font-size:21px;font-weight:700;letter-spacing:-.02em}
+  .hero p{margin:0;font-size:13.5px;opacity:.92}
+  .scale-key{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.85);
+    margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.25)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+  .dimtag{display:inline-block;font-size:12px;font-weight:700;color:var(--brand);
+    background:var(--brand-soft);padding:3px 10px;border-radius:999px;margin:18px 0 6px}
+  .qno{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+  .qtext{font-size:14.5px;margin:4px 0 12px}
+  .qsub{font-size:12px;color:var(--muted);margin-bottom:8px}
+  .scale{display:flex;gap:6px}
+  .opt{flex:1;aspect-ratio:1;min-width:0;border:1.5px solid var(--line);background:#fff;border-radius:12px;
+    font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;transition:.12s;display:flex;
+    align-items:center;justify-content:center}
+  .opt:active{transform:scale(.94)}
+  .opt.sel{background:var(--brand);border-color:var(--brand);color:#fff;
+    box-shadow:0 4px 12px rgba(29,78,216,.3)}
+  .opt.sel-p{background:var(--accent);border-color:var(--accent);color:#fff;
+    box-shadow:0 4px 12px rgba(15,118,110,.3)}
+  .scale-lbl{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:5px}
+  .split{height:1px;background:var(--line);margin:14px 0}
+  .weight-row{display:flex;align-items:center;gap:10px;margin:10px 0}
+  .weight-row label{flex:0 0 64px;font-size:13px;font-weight:600}
+  .weight-row input[type=range]{flex:1;accent-color:var(--brand)}
+  .weight-row .v{flex:0 0 44px;text-align:right;font-size:13px;font-weight:700;color:var(--brand)}
+  .wtotal{text-align:right;font-size:13px;font-weight:700;margin-top:6px}
+  .wtotal.ok{color:var(--accent)} .wtotal.bad{color:var(--warn)}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:20}
+  .bar-in{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .prog{flex:1;font-size:12.5px;color:var(--muted)}
+  .prog b{color:var(--ink)}
+  .submit{border:none;background:var(--brand);color:#fff;font-size:15px;font-weight:700;
+    padding:13px 22px;border-radius:12px;cursor:pointer}
+  .submit:disabled{background:#c7c7d4;cursor:not-allowed}
+  .done{text-align:center;padding:40px 20px}
+  .done .check{width:64px;height:64px;border-radius:50%;background:var(--accent);color:#fff;
+    font-size:32px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+  .done h2{margin:0 0 8px;font-size:20px}
+  .done p{color:var(--muted);font-size:14px;margin:4px 0}
+  .progress-track{height:5px;background:var(--line);border-radius:999px;margin-top:14px;overflow:hidden}
+  .progress-fill{height:100%;background:#fff;width:0;transition:width .25s}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="hero">
+    <h1>공주대학교 교육 서비스 품질 설문</h1>
+    <p>각 항목에 대해 <b>① 우수한 대학이 갖춰야 할 기대 수준</b>과 <b>② 공주대에서 실제로 느낀 수준</b>을 각각 응답해 주세요.</p>
+    <div class="scale-key"><span>1 = 전혀 그렇지 않다</span><span>7 = 매우 그렇다</span></div>
+    <div class="progress-track"><div class="progress-fill" id="pfill"></div></div>
+  </div>
+  <div id="questions"></div>
+
+  <div class="card">
+    <span class="dimtag" style="margin-top:0">중요도 배분 (가중 SERVQUAL)</span>
+    <div class="qtext">다섯 가지 품질 차원 중 <b>나에게 더 중요한</b> 차원에 가중치를 더 주세요. 합이 <b>100</b>이 되도록 조절합니다.</div>
+    <div id="weights"></div>
+    <div class="wtotal" id="wtotal">합계: 0 / 100</div>
+  </div>
+</div>
+
+<div class="bar" id="bar">
+  <div class="bar-in">
+    <div class="prog" id="prog">응답 <b>0</b> / 44</div>
+    <button class="submit" id="submit" disabled>제출하기</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const answers = {};
+const weights = { tan:20, rel:20, res:20, asr:20, emp:20 };
+
+function render(){
+  const box = document.getElementById('questions');
+  let html = '', lastDim = '';
+  ITEMS.forEach((it,i)=>{
+    if(it.dim!==lastDim){ const d=dimMeta(it.dim);
+      html += `<div class="dimtag">${d.name} · ${d.full} — ${d.desc}</div>`; lastDim=it.dim; }
+    html += `<div class="card">
+      <div class="qno">기대(E) · 문항 ${i+1}</div>
+      <div class="qtext">${it.e}</div>
+      ${scale('e'+i,'sel')}
+      <div class="split"></div>
+      <div class="qno">지각(P) · 문항 ${i+1}</div>
+      <div class="qtext">${it.p}</div>
+      ${scale('p'+i,'sel-p')}
+    </div>`;
+  });
+  box.innerHTML = html;
+
+  const wbox = document.getElementById('weights');
+  wbox.innerHTML = DIMS.map(d=>`
+    <div class="weight-row">
+      <label>${d.name}</label>
+      <input type="range" min="0" max="100" step="5" value="${weights[d.key]}" data-w="${d.key}">
+      <span class="v" id="wv-${d.key}">${weights[d.key]}</span>
+    </div>`).join('');
+
+  document.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{
+    const f=o.dataset.f, v=+o.dataset.v, cls=o.dataset.cls;
+    answers[f]=v;
+    document.querySelectorAll(`.opt[data-f="${f}"]`).forEach(x=>x.classList.remove('sel','sel-p'));
+    o.classList.add(cls);
+    update();
+  }));
+  document.querySelectorAll('input[data-w]').forEach(s=>s.addEventListener('input',()=>{
+    weights[s.dataset.w]=+s.value;
+    document.getElementById('wv-'+s.dataset.w).textContent=s.value;
+    update();
+  }));
+  update();
+}
+function scale(f,cls){
+  let s='<div class="scale">';
+  for(let v=1;v<=7;v++) s+=`<button class="opt" data-f="${f}" data-v="${v}" data-cls="${cls}">${v}</button>`;
+  s+='</div><div class="scale-lbl"><span>전혀</span><span>매우</span></div>';
+  return s;
+}
+function update(){
+  const total=ITEMS.length*2, done=Object.keys(answers).length;
+  document.getElementById('prog').innerHTML=`응답 <b>${done}</b> / ${total}`;
+  document.getElementById('pfill').style.width=(done/total*100)+'%';
+  const wsum=DIMS.reduce((s,d)=>s+weights[d.key],0);
+  const wt=document.getElementById('wtotal');
+  wt.textContent=`합계: ${wsum} / 100`;
+  wt.className='wtotal '+(wsum===100?'ok':'bad');
+  document.getElementById('submit').disabled = !(done===total && wsum===100);
+}
+
+document.getElementById('submit').addEventListener('click', async ()=>{
+  const btn=document.getElementById('submit'); btn.disabled=true; btn.textContent='제출 중...';
+  const e=[], p=[];
+  for(let i=0;i<ITEMS.length;i++){ e.push(answers['e'+i]); p.push(answers['p'+i]); }
+  const { error } = await supabase.from('servqual_responses').insert({
+    session: SESSION_CODE, e_scores:e, p_scores:p, weights:weights
+  });
+  if(error){ alert('제출 실패: '+error.message); btn.disabled=false; btn.textContent='제출하기'; return; }
+  document.getElementById('app').innerHTML = `
+    <div class="done">
+      <div class="check">✓</div>
+      <h2>응답이 제출되었습니다</h2>
+      <p>소중한 의견 감사합니다.</p>
+      <p>결과는 강의 화면에서 실시간으로 확인됩니다.</p>
+    </div>`;
+  document.getElementById('bar').style.display='none';
+});
+
+render();
+</script>
+</body>
+</html>
